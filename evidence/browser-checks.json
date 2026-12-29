@@ -1,0 +1,662 @@
+{
+  "browser": "Edge 159.0.4402.78",
+  "test": "Offline local file rendering and keyboard input. Real time, then controlled animation frames, then replay page. No game state writes.",
+  "checks": [
+    {
+      "check": "R01 Starter offline",
+      "pass": true,
+      "observed": [
+        1280,
+        820,
+        1280,
+        820
+      ]
+    },
+    {
+      "check": "Prototype opened",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R01 No clipped field 1024x768",
+      "pass": true,
+      "observed": [
+        1024,
+        768,
+        1024,
+        768
+      ]
+    },
+    {
+      "check": "R01 No clipped field 800x720",
+      "pass": true,
+      "observed": [
+        800,
+        720,
+        800,
+        720
+      ]
+    },
+    {
+      "check": "R01 No clipped field 390x844",
+      "pass": true,
+      "observed": [
+        390,
+        844,
+        390,
+        844
+      ]
+    },
+    {
+      "check": "R01 No clipped field 1366x768",
+      "pass": true,
+      "observed": [
+        1366,
+        768,
+        1366,
+        768
+      ]
+    },
+    {
+      "check": "R01 No clipped field 1280x820",
+      "pass": true,
+      "observed": [
+        1280,
+        820,
+        1280,
+        820
+      ]
+    },
+    {
+      "check": "Start by pointer",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E1 Real clock paused for 2 seconds",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E1 Enter resumes",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E2 Blur listener",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E3 Pointer retry",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E3 Clean start",
+      "pass": true,
+      "observed": {
+        "t": 0,
+        "mode": "playing",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 1,
+        "rain": 0,
+        "shots": 0
+      }
+    },
+    {
+      "check": "A1 ArrowRight",
+      "pass": true,
+      "observed": {
+        "t": 5,
+        "mode": "playing",
+        "wave": 1,
+        "x": 230,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 1,
+        "rain": 0,
+        "shots": 0
+      }
+    },
+    {
+      "check": "A1 Opposing directions cancel",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "A2 Shift speed",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "A2 Diagonal",
+      "pass": true,
+      "observed": {
+        "t": 18,
+        "mode": "playing",
+        "wave": 1,
+        "x": 250.14213562373092,
+        "y": 457.85786437626894,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 1,
+        "rain": 0,
+        "shots": 2
+      }
+    },
+    {
+      "check": "A1 Stop on keyup",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "A3,B1 Warning and auto-fire",
+      "pass": true,
+      "observed": {
+        "t": 60,
+        "mode": "playing",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 1,
+        "rain": 0,
+        "shots": 6
+      }
+    },
+    {
+      "check": "E1 Pause with bullets + interrupted input",
+      "pass": true,
+      "observed": {
+        "t": 185,
+        "mode": "paused",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 13,
+        "rain": 12,
+        "shots": 6
+      }
+    },
+    {
+      "check": "E1 No catchup",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E2 Blur while holding S",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E2 No stuck key after blur",
+      "pass": true,
+      "observed": {
+        "t": 189,
+        "mode": "playing",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 13,
+        "rain": 12,
+        "shots": 7
+      }
+    },
+    {
+      "check": "C3 At edge",
+      "pass": true,
+      "observed": {
+        "t": 406,
+        "mode": "playing",
+        "wave": 1,
+        "x": 50,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 4,
+        "energy": 4,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 50,
+        "rain": 24,
+        "shots": 7
+      }
+    },
+    {
+      "check": "C4 Early pulse not queued",
+      "pass": true,
+      "observed": {
+        "t": 408,
+        "mode": "playing",
+        "wave": 1,
+        "x": 50,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 5,
+        "energy": 5,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 50,
+        "rain": 24,
+        "shots": 7
+      }
+    },
+    {
+      "check": "C4 Fully charged with 37 projectiles",
+      "pass": true,
+      "observed": {
+        "t": 419,
+        "mode": "playing",
+        "wave": 1,
+        "x": 50,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 6,
+        "energy": 5,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 63,
+        "rain": 37,
+        "shots": 6
+      }
+    },
+    {
+      "check": "C5 Debit and repeated press",
+      "pass": true,
+      "observed": {
+        "t": 420,
+        "mode": "playing",
+        "wave": 1,
+        "x": 50,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 6,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 1,
+        "flash": 24,
+        "nextId": 63,
+        "rain": 0,
+        "shots": 7
+      }
+    },
+    {
+      "check": "C1 First impact",
+      "pass": true,
+      "observed": {
+        "t": 265,
+        "mode": "playing",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 2,
+        "hit": 0,
+        "near": 1,
+        "energy": 1,
+        "shield": 72,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 38,
+        "rain": 36,
+        "shots": 6
+      }
+    },
+    {
+      "check": "D3 No input death",
+      "pass": true,
+      "observed": {
+        "t": 553,
+        "mode": "dead",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 0,
+        "hit": 11,
+        "near": 3,
+        "energy": 3,
+        "shield": 72,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 89,
+        "rain": 38,
+        "shots": 7
+      }
+    },
+    {
+      "check": "D3 Frozen defeat",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "E3 Full reset",
+      "pass": true,
+      "observed": {
+        "t": 0,
+        "mode": "playing",
+        "wave": 1,
+        "x": 210,
+        "y": 472,
+        "hp": 3,
+        "hit": 0,
+        "near": 0,
+        "energy": 0,
+        "shield": 0,
+        "pulses": 0,
+        "flash": 0,
+        "nextId": 1,
+        "rain": 0,
+        "shots": 0
+      }
+    },
+    {
+      "check": "R08 wall",
+      "pass": true,
+      "observed": [
+        "F 0589 / 3600",
+        "已停帧",
+        "30",
+        "3",
+        "1",
+        "1 / 5",
+        "0",
+        "39",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 warning2",
+      "pass": true,
+      "observed": [
+        "F 1260 / 3600",
+        "已停帧",
+        "115",
+        "3",
+        "1",
+        "1 / 5",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 aim",
+      "pass": true,
+      "observed": [
+        "F 1303 / 3600",
+        "已停帧",
+        "119",
+        "3",
+        "1",
+        "1 / 5",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 fan",
+      "pass": true,
+      "observed": [
+        "F 2038 / 3600",
+        "已停帧",
+        "167",
+        "3",
+        "6",
+        "1 / 5",
+        "1",
+        "24",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 warning3",
+      "pass": true,
+      "observed": [
+        "F 2460 / 3600",
+        "已停帧",
+        "204",
+        "3",
+        "7",
+        "2 / 5",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 before",
+      "pass": true,
+      "observed": [
+        "F 2900 / 3600",
+        "已停帧",
+        "263",
+        "3",
+        "10",
+        "5 / 5",
+        "1",
+        "31",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 after",
+      "pass": true,
+      "observed": [
+        "F 2901 / 3600",
+        "已停帧",
+        "263",
+        "3",
+        "10",
+        "0 / 5",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 cross",
+      "pass": true,
+      "observed": [
+        "F 3258 / 3600",
+        "已停帧",
+        "273",
+        "3",
+        "11",
+        "1 / 5",
+        "2",
+        "46",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 won",
+      "pass": true,
+      "observed": [
+        "F 3600 / 3600",
+        "灯塔点亮",
+        "320",
+        "2",
+        "13",
+        "3 / 5",
+        "2",
+        "37",
+        "0"
+      ]
+    },
+    {
+      "check": "D2–4 won",
+      "pass": true,
+      "observed": [
+        "F 3600 / 3600",
+        "灯塔点亮",
+        "320",
+        "2",
+        "13",
+        "3 / 5",
+        "2",
+        "37",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 step back won",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R08 step forward won",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R08 replay from end won",
+      "pass": true,
+      "observed": "F 0014 / 3600"
+    },
+    {
+      "check": "R08 dead",
+      "pass": true,
+      "observed": [
+        "F 0553 / 553",
+        "生命耗尽",
+        "11",
+        "0",
+        "3",
+        "3 / 5",
+        "0",
+        "38",
+        "72"
+      ]
+    },
+    {
+      "check": "D2–4 dead",
+      "pass": true,
+      "observed": [
+        "F 0553 / 553",
+        "生命耗尽",
+        "11",
+        "0",
+        "3",
+        "3 / 5",
+        "0",
+        "38",
+        "72"
+      ]
+    },
+    {
+      "check": "R08 step back dead",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R08 step forward dead",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R08 replay from end dead",
+      "pass": true,
+      "observed": "F 0013 / 553"
+    },
+    {
+      "check": "R08 short",
+      "pass": true,
+      "observed": [
+        "F 3600 / 3600",
+        "命中不足",
+        "119",
+        "3",
+        "29",
+        "0 / 5",
+        "5",
+        "34",
+        "0"
+      ]
+    },
+    {
+      "check": "D2–4 short",
+      "pass": true,
+      "observed": [
+        "F 3600 / 3600",
+        "命中不足",
+        "119",
+        "3",
+        "29",
+        "0 / 5",
+        "5",
+        "34",
+        "0"
+      ]
+    },
+    {
+      "check": "R08 step back short",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R08 step forward short",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "check": "R08 replay from end short",
+      "pass": true,
+      "observed": "F 0014 / 3600"
+    },
+    {
+      "check": "R01 No browser errors or external requests",
+      "pass": true,
+      "observed": [
+        [],
+        []
+      ]
+    }
+  ]
+}

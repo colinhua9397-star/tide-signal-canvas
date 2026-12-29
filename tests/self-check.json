@@ -1,0 +1,25 @@
+{
+  "target": "self-check",
+  "node": "v24.19.0",
+  "tolerance": 0.000001,
+  "ok": false,
+  "passed": 0,
+  "total": 1,
+  "assertions": 7,
+  "results": [
+    {
+      "id": "SELF",
+      "title": "反例自检，正常实现应报错",
+      "input": "初始 x=210，向右一帧，故意把期望多写 1",
+      "pass": false,
+      "frame": 1,
+      "action": {
+        "dx": 1
+      },
+      "field": "x",
+      "expected": 215,
+      "actual": 214,
+      "checks": 7
+    }
+  ]
+}

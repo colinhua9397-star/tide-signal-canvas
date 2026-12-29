@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>潮汐信标 · TIDE SIGNAL / AtriaStudio</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 60% 50%,#123338,#07181f 68%);margin:0;color:#f7efd9;font-family:'Microsoft YaHei UI',sans-serif;min-height:100vh;display:grid;place-items:center}
+main{width:min(92vw,880px);display:grid;grid-template-columns:1fr min(54vw,456px);gap:6%;align-items:center;margin:24px auto}
+aside{padding-left:8px}small,b,output,button{font:600 12px/1.5 Consolas,monospace;letter-spacing:2px}
+small,output{color:#76e2cd}h1{font-size:clamp(28px,5vw,60px);font-weight:900;letter-spacing:.025em;margin:18px 0 4px}b{color:#ff9965;letter-spacing:5px}p{font-size:15px;color:#b4c9c6;line-height:1.9;margin:28px 0}dl{margin:0 0 24px}div{border-bottom:1px solid #2a4548;display:flex;justify-content:space-between;padding:10px 0;font-size:14px}dd{margin:0;color:#8fe7d6;font-family:Consolas,monospace}
+button{cursor:pointer;padding:13px;background:#a3f8dc;color:#09292e;border:0;border-radius:3px;width:100%;font-weight:bold;font-size:15px}button:hover{background:#fff6d4}output{display:block;margin:12px 0;font-size:11px;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border:1px solid #5b8988;border-radius:13px;box-shadow:0 22px 70px #051213aa;touch-action:none}
+@media(max-width:690px){main{grid-template-columns:1fr;width:min(95vw,440px);gap:18px;margin:12px 0}canvas{grid-row:1}h1,small,b{display:none}p{margin:4px 0 6px}dl{margin-bottom:12px}div{padding:3px 0}}
+</style>
+<main><aside><small>ATRIA STUDIO &nbsp; / &nbsp; 01</small><h1>潮汐信标</h1><b>TIDE SIGNAL</b>
+<p>守住最后一座海上灯塔。对准风暴眼自动射击，撑过 15 秒并命中 36 发。让橙色浪花掠过白色船芯，攒满 5 格即可清屏。</p>
+<dl><div><dt>移动</dt><dd>WASD / 方向键 / 拖动</dd></div><div><dt>精细移动</dt><dd>Shift</dd></div><div><dt>释放脉冲</dt><dd>空格 / 双击</dd></div><div><dt>暂停 · 重开</dt><dd>P · R</dd></div></dl>
+<button id="start">启动信标 &nbsp; ↵</button><output id="readout" aria-live="polite">本地试玩版 · 01 / 01</output></aside>
+<canvas width="840" height="1120" aria-label="风暴眼战场"></canvas></main>
+<script id="engine">
+class Tide {
+ constructor(){Object.assign(this,{x:210,y:472,t:0,hp:3,hit:0,near:0,energy:0,shield:0,pulses:0,shots:[],rain:[],state:'live',flash:0})}
+ static eye(t){return 210+112*Math.sin(t/64)}
+ touch(b){
+   const d=(this.x-b.x)**2+(this.y-b.y)**2
+   if(d<=64){if(!this.shield){this.hp--;this.shield=72}return true}
+   if(d<=256&&!b.seen){b.seen=true;this.near++;this.energy=Math.min(5,this.energy+1)}
+   return false
+ }
+ tick(dx=0,dy=0,slow=false,burst=false){
+   if(this.state!=='live')return
+   const t=++this.t, cx=Tide.eye(t), speed=(slow?1.5:4)/Math.max(1,Math.hypot(dx,dy))
+   this.x=Math.max(14,Math.min(406,this.x+dx*speed));this.y=Math.max(145,Math.min(526,this.y+dy*speed))
+   if(this.shield)this.shield--
+   if(this.flash)this.flash--
+   if(burst&&this.energy===5){this.rain=[];this.energy=0;this.pulses++;this.flash=24}
+   if(t%7===0)this.shots.push({x:this.x,y:this.y-12})
+   this.shots=this.shots.filter(s=>{s.y-=9;if(s.y<=104&&s.y>=60&&Math.abs(s.x-cx)<=34){this.hit++;return false}return s.y>50})
+   if(t%62===1){
+     const gap=210+135*Math.sin(t/80)
+     for(let x=10;x<420;x+=25)if(Math.abs(x-gap)>46)this.rain.push({x,y:58,vx:0,vy:2.85})
+   }
+   if(t%80===30)for(let i=-4;i<=4;i++)this.rain.push({x:cx,y:89,vx:3.3*Math.sin(i*.215),vy:3.3*Math.cos(i*.215)})
+   this.rain=this.rain.filter(b=>{b.x+=b.vx;b.y+=b.vy;return b.y<571&&b.x>-6&&b.x<426&&!this.touch(b)})
+   if(!this.hp)this.state='lost'
+   else if(t===900)this.state=this.hit>=36?'won':'lost'
+ }
+}
+</script>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),button=document.querySelector('button'),out=document.querySelector('output')
+c.scale(2,2)
+const mint='#84ffe0',warm='#ff905d',ivory='#fff6d6',ink='#0a222d',pi=Math.PI
+function disk(x,y,r,col){c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle=col;c.fill()}
+function ring(x,y,r,col,w=1){c.beginPath();c.arc(x,y,r,0,pi*2);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function box(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function line(points,col,w=1,fill=false){c.beginPath();for(const [x,y] of points)c.lineTo(x,y);if(fill){c.fillStyle=col;c.fill()}else{c.strokeStyle=col;c.lineWidth=w;c.stroke()}}
+function label(s,x,y,size,col,align='left'){c.fillStyle=col;c.font='bold '+size+'px Consolas,"Microsoft YaHei",sans-serif';c.textAlign=align;c.fillText(s,x,y)}
+const sea=c.createLinearGradient(0,0,0,560);sea.addColorStop(0,'#154752');sea.addColorStop(1,'#081b29')
+function paint(g){
+ const {x,y,t}=g, cx=Tide.eye(t)
+ box(0,0,420,560,sea)
+ for(let j=-1;j<32;j++){
+  const a=[]
+  for(let i=0;i<=420;i+=6)a.push([i,18*j+(t*.4)%18+6*Math.sin((i+j*9)/34)+4*Math.cos(i/15-j*.3)])
+  line(a,'#88ffef12')
+ }
+ for(let i=0;i<75;i++)box(11+(i*197)%397,(i*47+t*(.25+i%4*.15))%560,1,1+i%6,'#78e5dc54')
+ for(let i=0;i<4;i++)ring(cx,83,68+i*47,'#99f4dc1f')
+ c.save();c.translate(cx,83);c.rotate(t/75)
+ for(let i=0;i<8;i++){
+  c.rotate(pi/4);line([[0,-23],[9,-39],[3,-51],[-5,-32]],i%2?warm:'#d66a43',1,true)
+ }
+ c.restore();disk(cx,83,29,'#09232b');ring(cx,83,26,warm,2);ring(cx,83,18,'#ff884d66',4)
+ line([[cx-20,83],[cx,72],[cx+20,83],[cx,94]],ivory,1,true);disk(cx,83,8,warm);disk(cx,83,4,ink)
+ for(let s of g.shots){box(s.x-2,s.y,4,14,'#76ffe343');box(s.x-1,s.y,2,8,mint)}
+ for(let b of g.rain){const col=b.seen?'#e4c585':warm;disk(b.x,b.y,9,'#ff775524');disk(b.x,b.y,5,col);disk(b.x,b.y,2,ivory)}
+ c.save();c.translate(x,y)
+ if(g.flash)ring(0,0,(24-g.flash)*24,'#b2ffed90',3)
+ if(g.shield)ring(0,0,23,g.shield%10>4?ivory:mint,2)
+ line([[-6,8],[0,24+(t%7)],[6,8]],'#66ffdbb0',1,true)
+ line([[-17,13],[-4,-6],[0,-22],[4,-6],[17,13],[0,7]],mint,1,true)
+ line([[-6,10],[0,-14],[6,10]],'#125466',1,true)
+ ring(0,0,16,'#cffdea88');disk(0,0,5,ink);disk(0,0,3,'white');c.restore()
+ box(0,0,420,38,'#071e29');label('HULL',14,24,12,ivory)
+ for(let i=0;i<3;i++)box(54+i*13,15,9,9,i<g.hp?warm:'#31565b')
+ label('HIT  '+String(g.hit).padStart(2,'0')+' / 36',210,24,13,g.hit>=36?mint:ivory,'center')
+ label(((900-t)/60).toFixed(1)+' s',404,24,14,ivory,'right');box(0,37,420*(1-t/900),2,mint)
+ box(0,538,420,22,ink);label('PULSE',13,553,11,mint);for(let i=0;i<5;i++)box(62+34*i,546,30,6,i<g.energy?mint:'#29505a')
+ label(g.energy===5?'SPACE  /  READY':'GRAZE  '+g.near,406,553,12,mint,'right')
+ if(mode!=='live'){
+   box(63,224,294,104,'#061a24f5');box(63,224,294,2,mint)
+   label(({intro:'01    穿过风暴眼',paused:'信号暂停',won:'灯塔已点亮',lost:g.hp?'命中不足':'信标失联'})[mode],210,270,24,ivory,'center')
+   label(({intro:'ENTER   /   START',paused:'P   /   RESUME',won:'R   /   REPLAY',lost:'R   /   RETRY'})[mode],210,303,13,mint,'center')
+ }
+}
+const keys=new Set()
+let g=new Tide(),mode='intro',last=0,acc=0,target=null
+for(let i=0;i<117;i++)g.tick(-.27)
+function setMode(m){mode=m;keys.clear();target=null;acc=0;button.textContent=({intro:'启动信标  ↵',live:'暂停  P',paused:'继续  P',won:'再来一次  R',lost:'重新挑战  R'})[m];out.textContent=m==='live'?'信号已接通 · 60 Hz':('命中 '+g.hit+'　擦弹 '+g.near+'　脉冲 '+g.pulses);paint(g)}
+function begin(){g=new Tide();setMode('live')}
+function toggle(){if(mode==='live')setMode('paused');else if(mode==='paused')setMode('live');else begin()}
+button.onclick=()=>{button.blur();toggle()}
+onkeydown=e=>{
+ if(!['Space','Enter','KeyR','KeyP','ArrowLeft','ArrowUp','ArrowRight','ArrowDown','ShiftLeft','ShiftRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code))return
+ e.preventDefault();if(e.repeat)return
+ if(e.code==='KeyR')begin()
+ else if(e.code==='Enter'||e.code==='KeyP')toggle()
+ else keys.add(e.code)
+}
+onkeyup=e=>keys.delete(e.code);onblur=()=>{if(mode==='live')setMode('paused')}
+function aim(e){let r=canvas.getBoundingClientRect();target=[420*(e.clientX-r.left)/r.width,560*(e.clientY-r.top)/r.height]}
+canvas.onpointerdown=e=>{if(mode!=='live'){toggle();return}canvas.setPointerCapture(e.pointerId);aim(e)}
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))aim(e)}
+canvas.onpointercancel=canvas.onpointerup=()=>target=null
+canvas.ondblclick=()=>keys.add('Space')
+function frame(now){
+ if(mode==='live'){
+  acc+=Math.min(100,now-last)
+  while(acc>=1000/60&&mode==='live'){
+   const k=(a,b)=>Number(keys.has(a)||keys.has(b))
+   const dx=target?(target[0]-g.x)/4:k('ArrowRight','KeyD')-k('ArrowLeft','KeyA')
+   const dy=target?(target[1]-g.y)/4:k('ArrowDown','KeyS')-k('ArrowUp','KeyW')
+   g.tick(dx,dy,k('ShiftLeft','ShiftRight'),keys.delete('Space'));acc-=1000/60
+   if(g.state!=='live')setMode(g.state)
+  }
+  paint(g)
+ }
+ last=now;requestAnimationFrame(frame)
+}
+paint(g);requestAnimationFrame(frame)
+</script></html>

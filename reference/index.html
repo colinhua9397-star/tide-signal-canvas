@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data:; connect-src 'none'; base-uri 'none'">
+<title>潮汐信标 · TIDE SIGNAL</title>
+<link rel="stylesheet" href="sea.css">
+<script defer src="game.js"></script><script defer src="view.js"></script><script defer src="play.js"></script>
+</head>
+<body><main>
+<header><div><i class="mark"></i> ATRIA <span>STUDIO</span></div><span>北岸航标站 &nbsp; / &nbsp; N° 07</span><time id="clock">60.0 s</time></header>
+<section class="deck">
+<aside class="atlas">
+<p class="code">N 36° 17′ &nbsp; / &nbsp; E 124° 06′</p>
+<h1>潮汐信标</h1>
+<h2>TIDE SIGNAL</h2>
+<canvas id="poster" width="540" height="594" aria-label="海崖上的信标灯塔"></canvas>
+<p class="story">入夜前，最后一座灯塔熄灭了。<br>穿越三段风暴，用你的巡灯艇<br>为归航的船队点一盏灯。</p>
+</aside>
+<div class="playfield">
+<canvas id="field" width="840" height="1120" aria-label="潮汐信标。按回车开始，按 P 暂停。" tabindex="0"></canvas>
+<button id="enter" type="button">启 航 &nbsp; ↵</button>
+</div>
+<aside class="instruments">
+<div class="topline"><span id="phase">01 / 03</span><span id="phaseName">移动缺口</span></div>
+<div class="meter"><span>风暴眼命中</span><b id="hits">000</b><span> / 120</span></div>
+<progress max="120" value="0" aria-label="命中进度"></progress>
+<div class="read"><span>船体</span><span class="life"><i></i><i></i><i></i></span></div>
+<div class="read"><span>脉冲</span><span class="cells"><i></i><i></i><i></i><i></i><i></i></span></div>
+<p class="hint" id="hint">橙弹掠过白色船芯，攒满五格后按空格清屏。</p>
+<dl>
+<div><dt>移动 · 自动射击</dt><dd>WASD / ↑↓←→</dd></div>
+<div><dt>精细移动</dt><dd>Shift</dd></div>
+<div><dt>脉冲清屏</dt><dd>Space</dd></div>
+<div><dt>暂停 · 重开</dt><dd>P &nbsp; / &nbsp; R</dd></div>
+</dl>
+</aside>
+</section>
+<footer><span>守住 60 秒 &nbsp; × &nbsp; 命中 120 发</span><output id="signal" aria-live="polite">等待启航</output><button type="button" id="pause">开始 ↵</button><button type="button" id="retry">重开 R</button></footer>
+<p class="compact">拖动巡灯艇移动，点底部能量条清屏。键盘可用方向键、Shift 慢移、空格清屏。让白芯避开橙弹，擦边可蓄能。</p>
+</main></body></html>

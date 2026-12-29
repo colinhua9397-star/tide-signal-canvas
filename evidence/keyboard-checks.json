@@ -1,0 +1,38 @@
+{
+  "method": "Edge offline. KeyboardEvents on reference/index.html with scheduled animation frames, no state writes. Each end was challenged with Enter, Right, Space and P, then checked after 2.4 simulated seconds.",
+  "order": [
+    "label",
+    "hits",
+    "remaining",
+    "hp"
+  ],
+  "results": {
+    "won": {
+      "end": [
+        "信标点亮",
+        "320",
+        "0.0 s",
+        2
+      ],
+      "frozen": true
+    },
+    "dead": {
+      "end": [
+        "船体损毁",
+        "011",
+        "50.8 s",
+        0
+      ],
+      "frozen": true
+    },
+    "short": {
+      "end": [
+        "命中不足",
+        "119",
+        "0.0 s",
+        3
+      ],
+      "frozen": true
+    }
+  }
+}

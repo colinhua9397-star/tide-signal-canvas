@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'">
+<title>潮汐信标 · 起始工程</title>
+<style>
+:root { color-scheme: dark; --ink:#081923; --ice:#e8f7ee; --aqua:#79f4d6; --fog:#9fbbc2; --rule:#26434e; --amber:#ffad75 }
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 25% 40%,#163844, var(--ink) 66%); color:var(--ice);
+       display:grid; place-items:center; font-family:"Microsoft YaHei UI","PingFang SC",sans-serif }
+main { width:min(91vw,920px); display:grid; grid-template-columns:min(47vw,450px) 1fr; gap:clamp(28px,5vw,64px); align-items:center; margin:28px auto }
+canvas { display:block; width:100%; height:auto; border:1px solid #56818c; border-radius:6px; box-shadow:0 18px 54px #06101785 }
+header, footer, dt { display:flex; align-items:center; gap:6px }
+header, footer { justify-content:space-between; color:var(--aqua); font:600 12px Consolas,monospace; letter-spacing:2px }
+header span { color:var(--amber); letter-spacing:0; font:600 13px "Microsoft YaHei UI",sans-serif }
+h1 { font-size:clamp(36px,5.2vw,62px); line-height:1.15; margin:16px 0 12px; letter-spacing:.035em }
+p { margin:0 0 18px; font-size:14px; line-height:1.85; color:#b4cdd1 }
+kbd, code, output { font:600 13px Consolas,monospace }
+kbd { display:inline-grid; place-items:center; height:25px; min-width:24px; padding:2px 6px; color:#d6ece8; background:#15323d; border:1px solid #335763; border-bottom-width:2px; border-radius:4px }
+kbd.on { background:var(--aqua); color:#071e28; border-color:#72d5bd }
+dl { margin:0 0 16px; border-top:1px solid var(--rule) }
+dl>div { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--rule); padding:8px 0 }
+dt span { font-size:12px; color:var(--fog) }
+dd { font-size:13px; margin:0 }
+section { padding:12px 15px; background:#03121980; border-left:2px solid var(--aqua) }
+h2 { margin:0; color:var(--aqua); font-size:13px; font-weight:500 }
+output { display:block; padding-top:7px; color:#f5dfc0; overflow-wrap:anywhere; line-height:1.5 }
+#history { font-size:13px; margin:4px 0 0; line-height:1.5; min-height:20px }
+footer { margin-top:16px; font-size:11px; color:var(--fog); letter-spacing:1px }
+@media(max-width:790px) {
+  main { max-width:440px; grid-template-columns:1fr; margin:20px auto; gap:24px }
+  article { grid-row:1 }
+  canvas { margin-bottom:8px }
+}
+</style>
+<script src="game.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<main>
+  <canvas width="840" height="1120" aria-label="海上灯塔与巡灯艇。画布仅展示起始绘制素材。">请使用支持 Canvas 2D 的浏览器。</canvas>
+  <article>
+    <header>ATRIA STUDIO <span>起始工程　/　键盘测试</span></header>
+    <h1>潮汐信标</h1>
+    <p>风暴封住了航道。你要让巡灯艇在弹幕中坚持 60 秒，命中风暴眼 120 次，重新点亮灯塔。</p>
+    <p>按键可检查输入。当前仅展示画布和素材，船只不会移动。请先阅读题面，再补全 <code>game.js</code> 和游戏界面。</p>
+    <dl>
+      <div><dt><kbd data-key="up">W</kbd><kbd data-key="left">A</kbd><kbd data-key="down">S</kbd><kbd data-key="right">D</kbd><span>或方向键</span></dt><dd>移动</dd></div>
+      <div><dt><kbd data-key="slow">Shift</kbd></dt><dd>慢移</dd></div>
+      <div><dt><kbd data-key="burst">Space</kbd></dt><dd>脉冲清屏</dd></div>
+      <div><dt><kbd data-key="start">Enter</kbd><kbd data-key="pause">P</kbd></dt><dd>开始 / 暂停与恢复</dd></div>
+      <div><dt><kbd data-key="restart">R</kbd></dt><dd>重新开始</dd></div>
+    </dl>
+    <section>
+      <h2>输入检查 · 最近 5 次按下</h2>
+      <output id="values">dx 0　dy 0　slow 0</output>
+      <p id="history" aria-live="polite">等待按键</p>
+    </section>
+    <footer><span>CANVAS 2D</span><span>420 × 560　/　60 Hz</span></footer>
+  </article>
+</main>
+</body>
+</html>
